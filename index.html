@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travellezza Haramain Journey 2026–2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --blue-dark: #0C447C;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --gray-bg: #F7F6F3;
+    --gray-border: #E5E3DC;
+    --text: #1A1A18;
+    --text-muted: #6B6A65;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--gray-bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: #0D3B6E;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(24,95,165,0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1.5rem;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 22px; font-weight: 600; color: #fff; }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+  /* NAV TABS */
+  .nav { display: flex; gap: 6px; padding: 1.25rem 0 0; flex-wrap: wrap; }
+  .nav-btn {
+    font-size: 12px; font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--gray-border);
+    background: var(--white);
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .nav-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .nav-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .nav-btn svg { width: 14px; height: 14px; }
+
+  /* SECTION TITLE */
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 0.6rem; margin-top: 1.5rem;
+  }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── PAKET & HARGA ── */
+  .skema-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .skema-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    text-align: center;
+  }
+  .skema-card .type { font-size: 13px; font-weight: 600; color: var(--text); }
+  .skema-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .skema-card .surcharge { font-size: 11px; font-weight: 500; margin-top: 6px; }
+
+  .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .pkg-card {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .pkg-card-head {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--gray-border);
+    background: var(--gray-bg);
+  }
+  .pkg-date { font-size: 13px; font-weight: 600; color: var(--text); }
+  .pkg-dur { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .pkg-note-badge {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    background: var(--amber-light); color: var(--amber);
+    padding: 2px 8px; border-radius: 20px; margin-top: 4px;
+  }
+  .pkg-prices {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border-bottom: 1px solid var(--gray-border);
+  }
+  .price-cell { padding: 0.7rem 0.75rem; text-align: center; }
+  .price-cell:not(:last-child) { border-right: 1px solid var(--gray-border); }
+  .price-lbl { font-size: 10px; color: var(--text-muted); font-weight: 500; margin-bottom: 3px; }
+  .price-val { font-size: 11px; font-weight: 600; color: var(--blue-dark); }
+  .price-val.tba { color: var(--amber); font-size: 10px; }
+  .price-val.dash { color: var(--text-muted); font-weight: 400; }
+  .pkg-hotels { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .hotel-cell { padding: 0.65rem 0.75rem; }
+  .hotel-cell:first-child { border-right: 1px solid var(--gray-border); }
+  .hotel-city { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px; }
+  .hotel-name { font-size: 11px; color: var(--text); line-height: 1.4; }
+  .hotel-nights { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  .note-box {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.75rem 1rem;
+    font-size: 12px; color: var(--blue-dark);
+    margin-top: 1rem; line-height: 1.6;
+  }
+
+  /* ── RUNDOWN ── */
+  .rundown-header {
+    background: var(--white);
+    border: 1px solid var(--gray-border);
+    border-radius: var(--radius);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 13px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .rundown-header strong { color: var(--text); }
+  .timeline { display: flex; flex-direction: column; }
+  .tl-row { display: flex; gap: 0; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; width: 44px; min-width: 44px; }
+  .tl-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+    background: var(--blue-light); color: var(--blue-dark);
+  }
+  .tl-dot.special { background: var(--teal-light); color: var(--teal); }
+  .tl-line { width: 2px; background: var(--gray-border); flex: 1; min-height: 10px; }
+  .tl-content { flex: 1; padding: 0 0 1.1rem 12px; }
+  .tl-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .tl-acts { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── ALUR PENDAFTARAN ── */
+  .step-list { display: flex; flex-direction: column; }
+  .step-row { display: flex; gap: 0; }
+  .step-left { display: flex; flex-direction: column; align-items: center; width: 44px; min-width: 44px; }
+  .step-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .step-line { width: 2px; background: var(--gray-border); flex: 1; min-height: 10px; }
+  .step-content { flex: 1; padding: 0 0 1.25rem 12px; }
+  .step-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .step-body { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+  .step-items { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .step-item { font-size: 12px; color: var(--text-muted); display: flex; gap: 6px; align-items: flex-start; line-height: 1.5; }
+  .step-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .step-check { font-size: 12px; color: var(--text-muted); display: flex; gap: 7px; align-items: flex-start; margin-top: 4px; line-height: 1.5; }
+  .check-icon { color: var(--green); font-size: 14px; margin-top: 0; flex-shrink: 0; }
+  .step-note {
+    border-left: 2.5px solid var(--blue);
+    background: var(--blue-light); color: var(--blue-dark);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 7px 10px; font-size: 11.5px; line-height: 1.55; margin-top: 8px;
+  }
+  .step-note.amber { border-color: var(--amber); background: var(--amber-light); color: var(--amber); }
+  .step-note.green { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+
+  /* ── PERSYARATAN ── */
+  .syarat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .syarat-card {
+    background: var(--white); border: 1px solid var(--gray-border);
+    border-radius: var(--radius); padding: 1rem;
+  }
+  .syarat-card-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--text-muted);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .syarat-item { display: flex; gap: 8px; font-size: 12px; color: var(--text); line-height: 1.5; margin-bottom: 7px; }
+  .syarat-item:last-child { margin-bottom: 0; }
+  .s-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); margin-top: 5px; flex-shrink: 0; }
+  .s-dot.amber { background: var(--amber); }
+  .s-dot.teal { background: var(--teal); }
+
+  /* ── KETENTUAN ── */
+  .ket-list { display: flex; flex-direction: column; gap: 8px; }
+  .ket-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 11px 14px; border-radius: var(--radius-sm);
+    font-size: 12.5px; line-height: 1.55;
+  }
+  .ket-item .ik { font-size: 18px; flex-shrink: 0; margin-top: 0; }
+  .ket-item.neutral { background: var(--white); border: 1px solid var(--gray-border); color: var(--text); }
+  .ket-item.neutral .ik { color: var(--text-muted); }
+  .ket-item.info { background: var(--blue-light); color: var(--blue-dark); }
+  .ket-item.info .ik { color: var(--blue); }
+  .ket-item.warning { background: var(--amber-light); color: var(--amber); }
+  .ket-item.warning .ik { color: var(--amber); }
+  .ket-item.danger { background: var(--red-light); color: var(--red); }
+  .ket-item.danger .ik { color: var(--red); }
+  .ket-item.success { background: var(--green-light); color: var(--green); }
+  .ket-item.success .ik { color: var(--green); }
+  .badge-new {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    background: var(--blue); color: #fff;
+    padding: 1px 8px; border-radius: 20px; margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #0D3B6E; color: rgba(255,255,255,0.5);
+    text-align: center; font-size: 11.5px;
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+  }
+  .footer strong { color: rgba(255,255,255,0.85); }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .skema-row { grid-template-columns: 1fr; }
+    .pkg-grid { grid-template-columns: 1fr; }
+    .syarat-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Program Umroh 2026 – 2027</div>
+  <h1>Travellezza Haramain Journey</h1>
+  <p class="hero-sub">Umroh mandiri dengan pendampingan profesional</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">7</div><div class="lbl">Jadwal keberangkatan</div></div>
+    <div class="hero-stat"><div class="num">9–16</div><div class="lbl">Hari perjalanan</div></div>
+    <div class="hero-stat"><div class="num">3</div><div class="lbl">Pilihan tipe kamar</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- NAV -->
+  <nav class="nav" role="tablist" aria-label="Navigasi halaman">
+    <button class="nav-btn active" onclick="showTab('harga')" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Paket &amp; Harga
+    </button>
+    <button class="nav-btn" onclick="showTab('rundown')" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Rundown Perjalanan
+    </button>
+    <button class="nav-btn" onclick="showTab('alur')" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Alur Pendaftaran
+    </button>
+    <button class="nav-btn" onclick="showTab('syarat')" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Persyaratan
+    </button>
+    <button class="nav-btn" onclick="showTab('ketentuan')" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Ketentuan Penting
+    </button>
+  </nav>
+
+  <!-- ═══ TAB: HARGA ═══ -->
+  <div id="tab-harga" class="tab-panel active">
+    <p class="section-eyebrow">Skema harga kamar</p>
+    <div class="skema-row">
+      <div class="skema-card">
+        <div class="type">Quad</div>
+        <div class="sub">4 orang / kamar</div>
+        <div class="surcharge" style="color:var(--blue);">Harga dasar</div>
+      </div>
+      <div class="skema-card">
+        <div class="type">Triple</div>
+        <div class="sub">3 orang / kamar</div>
+        <div class="surcharge" style="color:var(--amber);">+ Rp 2.000.000 / orang</div>
+      </div>
+      <div class="skema-card">
+        <div class="type">Double</div>
+        <div class="sub">2 orang / kamar</div>
+        <div class="surcharge" style="color:var(--green);">+ Rp 4.000.000 / orang</div>
+      </div>
+    </div>
+
+    <p class="section-eyebrow">Jadwal keberangkatan</p>
+    <div class="pkg-grid" id="pkg-grid"></div>
+
+    <div class="note-box">
+      ⚠️ <strong>Penting:</strong> Harga paket di atas <u>belum termasuk tiket pesawat</u>. Hotel dapat berubah ke hotel setaraf sesuai ketersediaan.
+    </div>
+  </div>
+
+  <!-- ═══ TAB: RUNDOWN ═══ -->
+  <div id="tab-rundown" class="tab-panel">
+    <div class="rundown-header">
+      📅 <span><strong>Contoh rundown: Paket 12 Hari</strong> — 30 September – 10 Oktober 2026. Rundown paket lain mengikuti pola serupa, disesuaikan durasi.</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <!-- ═══ TAB: ALUR PENDAFTARAN ═══ -->
+  <div id="tab-alur" class="tab-panel">
+    <div class="step-list" id="step-list"></div>
+  </div>
+
+  <!-- ═══ TAB: PERSYARATAN ═══ -->
+  <div id="tab-syarat" class="tab-panel">
+    <div class="syarat-grid" id="syarat-grid"></div>
+  </div>
+
+  <!-- ═══ TAB: KETENTUAN ═══ -->
+  <div id="tab-ketentuan" class="tab-panel">
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:0.85rem;">Baca dan pahami seluruh ketentuan berikut sebelum mendaftar.</p>
+    <div class="ket-list" id="ket-list"></div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Travellezza Haramain Journey</strong> · Program Umroh 2026–2027<br>
+  Informasi dapat berubah sewaktu-waktu. Hubungi Tim Travellezza untuk konfirmasi terkini.
+</div>
+
+<script>
+// ── DATA ──
+const packages = [
+  { date:"22 Jul – 30 Jul 2026", dur:"9 Hari", quad:"Rp 9.600.000", triple:"Rp 11.600.000", dbl:"Rp 13.600.000", makkah:"Emaar Khalil / setaraf", mN:"4 malam", madinah:"Jawharat Rasheed / setaraf", mdN:"3 malam" },
+  { date:"9 Agu – 17 Agu 2026", dur:"9 Hari", quad:"Rp 10.700.000", triple:"Rp 12.700.000", dbl:"Rp 14.700.000", makkah:"Olayan Golden / Badr Al Massa / setaraf", mN:"4 malam", madinah:"Mokhtara Gharbi / setaraf", mdN:"3 malam" },
+  { date:"31 Agu – 10 Sep 2026", dur:"12 Hari", quad:"Harga menyusul", triple:"-", dbl:"-", makkah:"Maysan Al Maqam", mN:"6 malam", madinah:"Zowar International / ODST / setaraf", mdN:"4 malam", note:"Private 7 Pax", tba:true },
+  { date:"30 Sep – 10 Okt 2026", dur:"12 Hari", quad:"Rp 11.000.000", triple:"Rp 13.000.000", dbl:"Rp 15.000.000", makkah:"Emaar Khalil / setaraf", mN:"5 malam", madinah:"Jawharat Rasheed / setaraf", mdN:"4 malam" },
+  { date:"19 – 29 Okt 2026", dur:"10 Hari", quad:"Rp 13.000.000", triple:"Rp 15.000.000", dbl:"Rp 17.000.000", makkah:"Barakkah Mawaddah / setaraf", mN:"6 malam", madinah:"ODST / setaraf", mdN:"4 malam" },
+  { date:"25 Nov – 10 Des 2026", dur:"16 Hari", quad:"Rp 15.900.000", triple:"Rp 17.900.000", dbl:"Rp 19.900.000", makkah:"Emaar Khalil / setaraf", mN:"8 malam", madinah:"ODST / setaraf", mdN:"6 malam" },
+  { date:"11 – 22 Feb 2027", dur:"13 Hari", quad:"Rp 15.900.000", triple:"Rp 17.900.000", dbl:"Rp 19.900.000", makkah:"Emaar Khalil / setaraf", mN:"6 malam", madinah:"Mokhtara Al Gharbi / setaraf", mdN:"5 malam" },
+];
+
+const days = [
+  { d:"Hari 1", title:"Indonesia → Jeddah → Makkah", acts:"Berkumpul di bandara · proses check-in · keberangkatan · tiba Jeddah · imigrasi & bagasi · perjalanan ke Makkah · check-in hotel · persiapan ibadah" },
+  { d:"Hari 2", title:"Pelaksanaan Umroh", acts:"Subuh berjamaah · menuju Masjidil Haram · pelaksanaan ibadah Umroh · shalat 5 waktu di Masjidil Haram", sp:true },
+  { d:"Hari 3", title:"Ibadah mandiri", acts:"Shalat berjamaah · kajian singkat & sharing · thawaf sunnah · tilawah Al-Qur'an · waktu bebas beribadah" },
+  { d:"Hari 4", title:"City tour Makkah", acts:"Jabal Tsur · Padang Arafah · Jabal Rahmah · Muzdalifah · Mina · Jabal Nur · Miqat Masjid Aisyah (opsional Umroh sunnah)" },
+  { d:"Hari 5", title:"Ibadah mandiri", acts:"Shalat berjamaah · memperbanyak ibadah · waktu bebas" },
+  { d:"Hari 6", title:"Perjalanan ke Madinah", acts:"Check-out Makkah · perjalanan ke Madinah · check-in hotel · ziarah Masjid Nabawi · mulai Shalat Arbain", sp:true },
+  { d:"Hari 7", title:"City tour Madinah", acts:"Masjid Quba · Jabal Uhud · Makam Syuhada Uhud · Kebun Kurma · Masjid Qiblatain · Khandaq" },
+  { d:"Hari 8", title:"Ibadah di Masjid Nabawi", acts:"Shalat berjamaah · ziarah Raudhah (sesuai izin Nusuk) · memperbanyak ibadah", sp:true },
+  { d:"Hari 9", title:"Ibadah mandiri & belanja", acts:"Shalat berjamaah · belanja oleh-oleh · persiapan kepulangan" },
+  { d:"Hari 10", title:"Madinah → Indonesia", acts:"Check-out hotel · menuju bandara · proses check-in · penerbangan ke Indonesia" },
+  { d:"Hari 11", title:"Dalam perjalanan", acts:"Transit / penerbangan menuju Indonesia" },
+  { d:"Hari 12", title:"Tiba di Indonesia", acts:"Tiba di bandara · program selesai", last:true },
+];
+
+const steps = [
+  { num:1, col:"#185FA5", bg:"#E6F1FB", tc:"#0C447C", icon:"💬", title:"Konsultasi & Pilih Paket", body:"Diskusikan kebutuhan perjalanan bersama Tim Travellezza.", items:["Pilih tanggal keberangkatan yang diinginkan","Tentukan tipe kamar: Quad, Triple, atau Double","Konfirmasi jumlah peserta"] },
+  { num:2, col:"#854F0B", bg:"#FAEEDA", tc:"#633806", icon:"💳", title:"Pembayaran DP", body:"Bayar DP sebesar <strong>Rp 3.000.000/orang</strong> untuk mengamankan kursi keberangkatan.", note:"DP merupakan tanda jadi pendaftaran dan akan diperhitungkan sebagai bagian dari total biaya. Kuota diproses setelah DP diterima.", noteType:"amber" },
+  { num:3, col:"#0F6E56", bg:"#E1F5EE", tc:"#085041", icon:"✈️", title:"Pembelian Tiket Pesawat", body:"Setelah DP dikonfirmasi, segera beli tiket pesawat — bisa melalui Tim Travellezza atau mandiri sesuai jadwal rekomendasi.", note:"Semakin cepat tiket diterbitkan (issued), semakin besar peluang mendapatkan harga terbaik. Harga tiket bersifat dinamis.", noteType:"green" },
+  { num:4, col:"#534AB7", bg:"#EEEDFE", tc:"#26215C", icon:"📋", title:"Melengkapi Dokumen Administrasi", body:"Setelah tiket terbit, lengkapi seluruh dokumen berikut:", checks:["Paspor asli, masa berlaku minimal 6 bulan dari tanggal berangkat","Scan KTP","Pas foto terbaru sesuai ketentuan Visa Umroh","Sertifikat vaksin (jika masih dipersyaratkan Pemerintah Arab Saudi)","Data untuk pendaftaran Siskopatuh","Dokumen pendukung lainnya jika diperlukan"], note:"Pengajuan visa hanya dapat dilakukan jika seluruh dokumen telah lengkap dan valid." },
+  { num:5, col:"#993C1D", bg:"#FAECE7", tc:"#4A1B0C", icon:"💰", title:"Pelunasan Biaya Paket", body:"Lunasi sisa biaya paket <strong>paling lambat H-30</strong> sebelum tanggal keberangkatan.", note:"Setelah pelunasan diterima, seluruh proses perjalanan akan difinalisasi oleh Tim Travellezza." },
+  { num:6, col:"#185FA5", bg:"#E6F1FB", tc:"#0C447C", icon:"🪪", title:"Pengurusan Visa & Finalisasi", body:"Tim Travellezza akan memproses:", items:["Pendaftaran Siskopatuh","Pengajuan Visa Umroh","Finalisasi hotel & transportasi","Penyusunan dokumen perjalanan"] },
+  { num:7, col:"#854F0B", bg:"#FAEEDA", tc:"#633806", icon:"📖", title:"Manasik Umroh & Briefing", body:"Seluruh jamaah mengikuti:", items:["Manasik Umroh","Briefing perjalanan","Pembagian itinerary & informasi teknis","Pembagian perlengkapan (jika termasuk paket)"] },
+  { num:8, col:"#0F6E56", bg:"#E1F5EE", tc:"#085041", icon:"🕋", title:"Berangkat Menuju Tanah Suci", body:"Berkumpul di bandara sesuai jadwal dan memulai perjalanan bersama Travellezza Haramain Journey.", last:true },
+];
+
+const syaratData = [
+  { title:"Dokumen wajib", dot:"", items:["Paspor asli — masa berlaku minimal 6 bulan dari tanggal keberangkatan","Scan KTP","Pas foto terbaru sesuai ketentuan Visa Umroh","Sertifikat vaksin (jika masih dipersyaratkan Pemerintah Arab Saudi)","Data untuk pendaftaran Siskopatuh"] },
+  { title:"Kewajiban finansial", dot:"amber", items:["Pembayaran DP sebesar Rp 3.000.000 / orang","Pelunasan sisa biaya paket paling lambat H-30 sebelum keberangkatan"] },
+  { title:"Kontak & komunikasi", dot:"teal", items:["Nomor WhatsApp aktif untuk koordinasi bersama Tim Travellezza"] },
+];
+
+const ketData = [
+  { type:"warning", ik:"✈️", text:"Harga paket <strong>belum termasuk tiket pesawat</strong>. Tiket wajib dibeli sesegera mungkin setelah DP lunas untuk menghindari kenaikan harga dan keterbatasan kursi." },
+  { type:"info", ik:"🎫", text:"Harga tiket pesawat mengikuti harga yang berlaku pada saat pembelian (issued) dan bersifat dinamis — dapat berubah sewaktu-waktu sesuai kebijakan maskapai." },
+  { type:"danger", ik:"⏰", text:"<strong>Pelunasan biaya paket paling lambat H-30 sebelum keberangkatan.</strong> Keterlambatan melewati batas waktu ini dapat mengakibatkan pembatalan keikutsertaan sesuai ketentuan yang berlaku.", isNew:true },
+  { type:"neutral", ik:"🏨", text:"Hotel dapat berubah ke hotel setaraf apabila terjadi kondisi di luar kendali penyelenggara." },
+  { type:"neutral", ik:"📅", text:"Jadwal perjalanan dapat berubah mengikuti kebijakan maskapai maupun Pemerintah Arab Saudi." },
+  { type:"info", ik:"🪪", text:"Pengajuan Visa Umroh hanya dapat dilakukan setelah seluruh persyaratan administrasi dinyatakan <strong>lengkap dan valid</strong>." },
+  { type:"success", ik:"👤", text:"Selama di Tanah Suci, peserta akan selalu didampingi oleh <strong>Tour Leader dan Muthowif profesional</strong> dari Tim Travellezza." },
+];
+
+// ── RENDER ──
+const pkgGrid = document.getElementById('pkg-grid');
+packages.forEach(p => {
+  pkgGrid.innerHTML += `
+  <div class="pkg-card">
+    <div class="pkg-card-head">
+      <div class="pkg-date">${p.date}</div>
+      <div class="pkg-dur">${p.dur}</div>
+      ${p.note ? `<span class="pkg-note-badge">${p.note}</span>` : ''}
+    </div>
+    <div class="pkg-prices">
+      <div class="price-cell">
+        <div class="price-lbl">Quad</div>
+        <div class="price-val ${p.tba?'tba':''}">${p.quad}</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-lbl">Triple</div>
+        <div class="price-val ${p.triple==='-'?'dash':''}">${p.triple}</div>
+      </div>
+      <div class="price-cell">
+        <div class="price-lbl">Double</div>
+        <div class="price-val ${p.dbl==='-'?'dash':''}">${p.dbl}</div>
+      </div>
+    </div>
+    <div class="pkg-hotels">
+      <div class="hotel-cell">
+        <div class="hotel-city">Makkah</div>
+        <div class="hotel-name">${p.makkah}</div>
+        <div class="hotel-nights">${p.mN}</div>
+      </div>
+      <div class="hotel-cell">
+        <div class="hotel-city">Madinah</div>
+        <div class="hotel-name">${p.madinah}</div>
+        <div class="hotel-nights">${p.mdN}</div>
+      </div>
+    </div>
+  </div>`;
+});
+
+const tl = document.getElementById('timeline');
+days.forEach(d => {
+  tl.innerHTML += `
+  <div class="tl-row">
+    <div class="tl-left">
+      <div class="tl-dot ${d.sp?'special':''}">${d.d.replace('Hari ','')}</div>
+      ${!d.last ? '<div class="tl-line"></div>' : ''}
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">${d.title}</div>
+      <div class="tl-acts">${d.acts}</div>
+    </div>
+  </div>`;
+});
+
+const sl = document.getElementById('step-list');
+steps.forEach(s => {
+  let extra = '';
+  if (s.items) extra += `<div class="step-items">${s.items.map(i=>`<div class="step-item"><div class="step-dot" style="background:${s.col}"></div>${i}</div>`).join('')}</div>`;
+  if (s.checks) extra += s.checks.map(c=>`<div class="step-check"><span class="check-icon">✓</span>${c}</div>`).join('');
+  if (s.note) extra += `<div class="step-note ${s.noteType||''}">${s.note}</div>`;
+  sl.innerHTML += `
+  <div class="step-row">
+    <div class="step-left">
+      <div class="step-circle" style="background:${s.bg};color:${s.tc};">${s.num}</div>
+      ${!s.last ? '<div class="step-line"></div>' : ''}
+    </div>
+    <div class="step-content">
+      <div class="step-title">${s.icon} ${s.title}</div>
+      <div class="step-body">${s.body}</div>
+      ${extra}
+    </div>
+  </div>`;
+});
+
+const sg = document.getElementById('syarat-grid');
+syaratData.forEach(s => {
+  sg.innerHTML += `
+  <div class="syarat-card">
+    <div class="syarat-card-title">${s.title}</div>
+    ${s.items.map(i=>`<div class="syarat-item"><div class="s-dot ${s.dot}"></div><span>${i}</span></div>`).join('')}
+  </div>`;
+});
+
+const kl = document.getElementById('ket-list');
+ketData.forEach(k => {
+  kl.innerHTML += `
+  <div class="ket-item ${k.type}">
+    <span class="ik">${k.ik}</span>
+    <span>${k.text}${k.isNew?'<span class="badge-new">Ketentuan baru</span>':''}</span>
+  </div>`;
+});
+
+// ── TABS ──
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  document.getElementById('tab-'+name).classList.add('active');
+  const tabs = ['harga','rundown','alur','syarat','ketentuan'];
+  document.querySelectorAll('.nav-btn')[tabs.indexOf(name)].classList.add('active');
+  document.querySelectorAll('.nav-btn')[tabs.indexOf(name)].setAttribute('aria-selected','true');
+}
+</script>
+</body>
+</html>
